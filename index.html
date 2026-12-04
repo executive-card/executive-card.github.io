@@ -1,2 +1,329 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0b"><meta name="description" content="Cartão profissional de Guilherme Santos, Executivo de Relacionamento na Partners RL."><title>Guilherme Santos | Executive.Card</title><style>
-*{box-sizing:border-box}body{margin:0;background:#0b0b0b;color:#e8d5b0;font:16px Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}main{width:min(100%,420px);text-align:center}header{margin-bottom:24px}.monogram{font:56px Georgia,serif;color:#c7a66c;letter-spacing:-5px}.brand{font:30px Georgia,serif;margin:3px 0 9px}.eyebrow{font-size:10px;letter-spacing:4px;color:#c7a66c}.card{border:1px solid #92784c;border-radius:18px;background:linear-gradient(145deg,#1b1915,#11110f);padding:28px 20px;box-shadow:0 18px 60px #0008}.portrait{width:120px;height:120px;border:2px solid #c7a66c;border-radius:50%;object-fit:cover;object-position:center 34%}h1{font:30px Georgia,serif;margin:19px 0 8px}p{margin:0 0 12px;color:#d0c6b6;font-size:14px}.company{letter-spacing:3px;color:#c7a66c;font-size:12px;margin:16px 0 22px}.ornament{display:flex;align-items:center;gap:12px;color:#c7a66c;margin:0 0 22px}.ornament:before,.ornament:after{content:'';height:1px;background:#725c39;flex:1}nav{display:grid;gap:10px}a,button{font:inherit;text-decoration:none;display:block;padding:14px 12px;border:1px solid #725c39;border-radius:8px;color:#e8d5b0;background:#171612;cursor:pointer;min-height:48px}a.primary{background:#c7a66c;color:#10100f;font-weight:bold}a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px}footer{font:italic 14px Georgia,serif;color:#c7a66c;margin:24px 0 10px}small{color:#a89b84;font-size:11px}#status{margin:12px 0 0;min-height:16px;font-size:12px}</style></head><body><main><header><div class="eyebrow">EST. 2026</div><div class="monogram">EC</div><div class="brand">Executive.Card</div><div class="eyebrow">PREMIUM EDITION</div></header><section class="card" aria-label="Cartão profissional"><img class="portrait" src="foto.jpg" alt="Foto profissional de Guilherme Santos"><h1>Guilherme Santos</h1><p>Executivo de Relacionamento</p><div class="company">PARTNERS RL</div><div class="ornament" aria-hidden="true">◇</div><nav aria-label="Contatos"><a class="primary" href="contato.vcf" download="Guilherme_Santos.vcf">Salvar contato na agenda</a><a href="https://wa.me/5537996715496">WhatsApp comercial</a><a href="mailto:guilherme.melo@partnersrl.com.br">E-mail corporativo</a><a href="https://www.linkedin.com/in/guilherme-santos-410917172/">LinkedIn</a><a href="https://partnersrl.com.br/">Site corporativo</a><button id="share" type="button">Compartilhar cartão</button></nav><p id="status" role="status"></p></section><footer>Elegance in every connection.</footer><small>Executive.Card · Vintage Luxury</small></main><script>document.getElementById('share').addEventListener('click',async()=>{const status=document.getElementById('status');try{const url=location.href;if(navigator.share){await navigator.share({title:document.title,url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);status.textContent='Link copiado!';}else{status.textContent='Copie o endereço na barra do navegador.';}}catch(e){if(e.name!=='AbortError')status.textContent='Copie o endereço na barra do navegador.';}});</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0b">
+
+    <meta name="description" content="Cartão profissional de Guilherme Santos, Executivo de Relacionamento na Partners RL.">
+
+    <title>Guilherme Santos | Executive.Card</title>
+
+    <link rel="icon" type="image/png" href="logo_executive.png">
+    <link rel="apple-touch-icon" href="logo_executive.png">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            color: #e8d5b0;
+            font: 16px Arial, sans-serif;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px 16px;
+        }
+
+        main {
+            width: min(100%, 420px);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            margin-bottom: 28px;
+        }
+
+        .logo {
+            display: block;
+            width: 190px;
+            max-width: 75%;
+            height: auto;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #c7a66c;
+        }
+
+        .card {
+            border: 1px solid #92784c;
+            border-radius: 18px;
+            background: linear-gradient(
+                145deg, #1b1915, #11110f
+            );
+            padding: 28px 20px;
+            box-shadow: 0 18px 60px #0008;
+        }
+
+        .portrait {
+            width: 120px;
+            height: 120px;
+            border: 2px solid #c7a66c;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 34%;
+        }
+
+        h1 {
+            font: 30px Georgia, serif;
+            margin: 19px 0 8px;
+        }
+
+        p {
+            margin: 0 0 12px;
+            color: #d0c6b6;
+            font-size: 14px;
+        }
+
+        .company {
+            letter-spacing: 3px;
+            color: #c7a66c;
+            font-size: 12px;
+            margin: 16px 0 22px;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #c7a66c;
+            margin: 0 0 22px;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            height: 1px;
+            background: #725c39;
+            flex: 1;
+        }
+
+        nav {
+            display: grid;
+            gap: 10px;
+        }
+
+        a, button {
+            font: inherit;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            padding: 14px 12px;
+            border: 1px solid #725c39;
+            border-radius: 8px;
+            color: #e8d5b0;
+            background: #171612;
+            cursor: pointer;
+            min-height: 48px;
+            transition: all 0.2s ease;
+        }
+
+        a.primary {
+            background: linear-gradient(
+                135deg, #dfc28a, #b99250
+            );
+            color: #10100f;
+            font-weight: bold;
+        }
+
+        @media (hover: hover) {
+            a:hover, button:hover {
+                border-color: #dfc28a;
+                box-shadow: 0 0 15px #c7a66c22;
+                transform: translateY(-2px);
+            }
+        }
+
+        a:active, button:active {
+            transform: scale(0.98);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 3px;
+        }
+
+        footer {
+            font: italic 14px Georgia, serif;
+            color: #c7a66c;
+            margin: 24px 0 10px;
+        }
+
+        small {
+            color: #a89b84;
+            font-size: 11px;
+        }
+
+        #status {
+            margin: 12px 0 0;
+            min-height: 16px;
+            font-size: 12px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            main {
+                animation: none;
+            }
+
+            a, button {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <header>
+
+        <img
+            class="logo"
+            src="logo_executive.png"
+            alt="Executive.Card"
+        >
+
+        <div class="eyebrow">
+            PREMIUM EDITION
+        </div>
+
+    </header>
+
+    <section class="card"
+             aria-label="Cartão profissional">
+
+        <img
+            class="portrait"
+            src="foto.jpg"
+            alt="Foto profissional de Guilherme Santos"
+        >
+
+        <h1>Guilherme Santos</h1>
+
+        <p>Executivo de Relacionamento</p>
+
+        <div class="company">
+            PARTNERS RL
+        </div>
+
+        <div class="ornament"
+             aria-hidden="true">
+            ◇
+        </div>
+
+        <nav aria-label="Contatos">
+
+            <a class="primary"
+               href="contato.vcf"
+               download="Guilherme_Santos.vcf">
+                Salvar contato na agenda
+            </a>
+
+            <a href="https://wa.me/5537996715496">
+                WhatsApp comercial
+            </a>
+
+            <a href="mailto:guilherme.melo@partnersrl.com.br">
+                E-mail corporativo
+            </a>
+
+            <a href="https://www.linkedin.com/in/guilherme-santos-410917172/">
+                LinkedIn
+            </a>
+
+            <a href="https://partnersrl.com.br/">
+                Site corporativo
+            </a>
+
+            <button id="share" type="button">
+                Compartilhar cartão
+            </button>
+
+        </nav>
+
+        <p id="status" role="status"></p>
+
+    </section>
+
+    <footer>
+        Elegance in every connection.
+    </footer>
+
+    <small>
+        Executive.Card · Vintage Luxury
+    </small>
+
+</main>
+
+<script>
+
+    document.getElementById("share")
+        .addEventListener("click", async () => {
+
+            const status =
+                document.getElementById("status");
+
+            try {
+
+                const url =
+                    "https://executive-card.github.io/";
+
+                if (navigator.share) {
+
+                    await navigator.share({
+                        title: document.title,
+                        url: url
+                    });
+
+                } else if (navigator.clipboard) {
+
+                    await navigator.clipboard.writeText(url);
+                    status.textContent = "Link copiado!";
+
+                } else {
+
+                    status.textContent =
+                        "Copie o endereço na barra do navegador.";
+
+                }
+
+            } catch (e) {
+
+                if (e.name !== "AbortError") {
+
+                    status.textContent =
+                        "Copie o endereço na barra do navegador.";
+
+                }
+
+            }
+
+        });
+
+</script>
+
+</body>
+</html>
