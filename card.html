@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Executive.Card | Cartão profissional</title>
 <style>
-*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:#0b0b0b;color:#e8d5b0;font:16px Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}main{width:min(100%,420px);text-align:center}header{margin-bottom:24px}.logo{width:160px;height:160px;object-fit:contain;border-radius:50%}.eyebrow{font-size:10px;letter-spacing:4px;color:#c7a66c;margin-top:12px}.card{border:1px solid #92784c;border-radius:18px;background:linear-gradient(145deg,#1b1915,#11110f);padding:28px 20px;box-shadow:0 18px 60px #0008}.portrait{width:118px;height:118px;border:2px solid #c7a66c;border-radius:50%;display:grid;place-items:center;margin:auto;font:38px Georgia,serif;color:#c7a66c;background:#151412}h1{font:30px Georgia,serif;margin:19px 0 8px;overflow-wrap:anywhere}p{margin:0 0 12px;color:#d0c6b6;font-size:14px;overflow-wrap:anywhere}.company{letter-spacing:2px;color:#c7a66c;font-size:12px;margin:16px 0 22px;text-transform:uppercase;overflow-wrap:anywhere}.ornament{display:flex;align-items:center;gap:12px;color:#c7a66c;margin:0 0 22px}.ornament:before,.ornament:after{content:'';height:1px;background:#725c39;flex:1}nav{display:grid;gap:10px}a,button{font:inherit;text-decoration:none;display:block;width:100%;padding:14px 12px;border:1px solid #725c39;border-radius:8px;color:#e8d5b0;background:#171612;cursor:pointer;min-height:48px}button.primary{background:#c7a66c;color:#10100f;font-weight:bold}a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px}footer{font:italic 14px Georgia,serif;color:#c7a66c;margin:24px 0 10px}small{color:#a89b84;font-size:11px}#status{margin-top:12px;line-height:1.5}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:#0b0b0b;color:#e8d5b0;font:16px Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}main{width:min(100%,420px);text-align:center}header{margin-bottom:24px}.logo{width:160px;height:160px;object-fit:contain;border-radius:50%}.eyebrow{font-size:10px;letter-spacing:4px;color:#c7a66c;margin-top:12px}.card{border:1px solid #92784c;border-radius:18px;background:linear-gradient(145deg,#1b1915,#11110f);padding:28px 20px;box-shadow:0 18px 60px #0008}.portrait{width:118px;height:118px;border:2px solid #c7a66c;border-radius:50%;display:grid;place-items:center;margin:auto;font:38px Georgia,serif;color:#c7a66c;background:#151412}.portrait.photo{object-fit:cover;display:block}h1{font:30px Georgia,serif;margin:19px 0 8px;overflow-wrap:anywhere}p{margin:0 0 12px;color:#d0c6b6;font-size:14px;overflow-wrap:anywhere}.company{letter-spacing:2px;color:#c7a66c;font-size:12px;margin:16px 0 22px;text-transform:uppercase;overflow-wrap:anywhere}.ornament{display:flex;align-items:center;gap:12px;color:#c7a66c;margin:0 0 22px}.ornament:before,.ornament:after{content:'';height:1px;background:#725c39;flex:1}nav{display:grid;gap:10px}a,button{font:inherit;text-decoration:none;display:block;width:100%;padding:14px 12px;border:1px solid #725c39;border-radius:8px;color:#e8d5b0;background:#171612;cursor:pointer;min-height:48px}button.primary{background:#c7a66c;color:#10100f;font-weight:bold}a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px}footer{font:italic 14px Georgia,serif;color:#c7a66c;margin:24px 0 10px}small{color:#a89b84;font-size:11px}#status{margin-top:12px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -17,6 +17,7 @@
 <p id="status" role="status">Carregando cartão...</p>
 <div id="profile" hidden>
 <div class="portrait" id="initials" aria-hidden="true"></div>
+<img class="portrait photo" id="portraitPhoto" alt="Foto profissional" hidden>
 <h1 id="name"></h1><p id="role"></p><div class="company" id="company"></div>
 <div class="ornament" aria-hidden="true">◇</div>
 <nav aria-label="Contatos">
@@ -43,9 +44,24 @@ function httpsUrl(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.use
 function link(id,url){const a=$(id);a.hidden=!url;if(url)a.href=url;else a.removeAttribute('href')}
 function field(id,value){$(id).textContent=value;$(id).hidden=!value}
 const esc = v => clean(v).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+function validPhoto(v){
+ const b=clean(v);
+ if(!b||b.length>68268||!/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(b)||b.length%4!==0)return '';
+ try{const raw=atob(b);return raw.length<=51200&&raw.endsWith('\xff\xd9')?b:''}catch{return ''}
+}
+function showPhoto(b){
+ const img=$('portraitPhoto');const initials=$('initials');
+ img.hidden=true;initials.hidden=false;
+ if(!b)return;
+ img.onload=()=>{img.hidden=false;initials.hidden=true};
+ img.onerror=()=>{img.hidden=true;initials.hidden=false};
+ img.src='data:image/jpeg;base64,'+b;
+}
 function downloadContact(p){
  const lines=['BEGIN:VCARD','VERSION:3.0','FN:'+esc(p.name),'N:'+esc(p.name)+';;;;'];
- if(p.company)lines.push('ORG:'+esc(p.company));if(p.role)lines.push('TITLE:'+esc(p.role));if(p.phone)lines.push('TEL;TYPE=CELL:+'+p.phone);if(p.email)lines.push('EMAIL;TYPE=WORK:'+esc(p.email));for(const u of [p.website,p.linkedin,p.instagram])if(u)lines.push('URL:'+esc(u));lines.push('END:VCARD');
+ if(p.company)lines.push('ORG:'+esc(p.company));if(p.role)lines.push('TITLE:'+esc(p.role));if(p.phone)lines.push('TEL;TYPE=CELL:+'+p.phone);if(p.email)lines.push('EMAIL;TYPE=WORK:'+esc(p.email));for(const u of [p.website,p.linkedin,p.instagram])if(u)lines.push('URL:'+esc(u));
+ if(p.photo){const line='PHOTO;ENCODING=b;TYPE=JPEG:'+p.photo;lines.push(line.slice(0,75));for(let i=75;i<line.length;i+=74)lines.push(' '+line.slice(i,i+74));}
+ lines.push('END:VCARD');
  const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/vcard;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='contato.vcf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 async function load(){
@@ -54,10 +70,10 @@ async function load(){
  try{
   const db=getFirestore(initializeApp(firebaseConfig));const snap=await getDocFromServer(doc(db,'publicCards',id));
   if(!snap.exists()||snap.data().published!==true){$('status').textContent='Cartão não disponível ou não publicado.';return}
-  const d=snap.data();const p={name:clean(d.name),role:clean(d.role),company:clean(d.company),phone:clean(d.phone).replace(/[^0-9]/g,''),email:clean(d.email),website:httpsUrl(d.website),linkedin:httpsUrl(d.linkedin),instagram:httpsUrl(d.instagram)};
+  const d=snap.data();const p={name:clean(d.name),role:clean(d.role),company:clean(d.company),phone:clean(d.phone).replace(/[^0-9]/g,''),email:clean(d.email),website:httpsUrl(d.website),linkedin:httpsUrl(d.linkedin),instagram:httpsUrl(d.instagram),photo:validPhoto(d.photoBase64)};
   if(!p.name){$('status').textContent='Cartão ainda não configurado.';return}
   if(!/^[1-9][0-9]{9,14}$/.test(p.phone))p.phone='';if(!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(p.email))p.email='';
-  field('name',p.name);field('role',p.role);field('company',p.company);$('initials').textContent=p.name.split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase();
+  field('name',p.name);field('role',p.role);field('company',p.company);$('initials').textContent=p.name.split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase();showPhoto(p.photo);
   link('whatsapp',p.phone?'https://wa.me/'+p.phone:'');link('email',p.email?'mailto:'+encodeURIComponent(p.email).replace(/%40/g,'@'):'');link('website',p.website);link('linkedin',p.linkedin);link('instagram',p.instagram);
   $('save').onclick=()=>downloadContact(p);$('share').onclick=async()=>{const url=new URL('card.html',location.href);url.searchParams.set('id',id);try{if(navigator.share)await navigator.share({title:p.name+' | Executive.Card',url:url.href});else{await navigator.clipboard.writeText(url.href);$('status').textContent='Link copiado!'}}catch(e){if(e.name!=='AbortError')$('status').textContent='Copie o endereço na barra do navegador.'}};
   document.title=p.name+' | Executive.Card';$('status').textContent='';$('profile').hidden=false;
